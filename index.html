@@ -232,6 +232,26 @@ section{padding:78px 5vw}
 .stitle{font-size:clamp(26px,4vw,44px);font-weight:700;color:#fff;margin-bottom:14px;line-height:1.08}
 .sdesc{font-size:16px;color:var(--mu);max-width:540px;line-height:1.75}
 
+
+/* GOOGLE ADS SITELINK LANDING BLOCKS */
+.ads-links-sec{background:var(--nm);padding:54px 5vw;border-top:1px solid var(--bo);border-bottom:1px solid var(--bo)}
+.ads-link-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:28px}
+.ads-link-card{background:var(--nc);border:1px solid var(--bo);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;min-height:210px;scroll-margin-top:90px}
+.ads-link-card:hover{border-color:var(--gold)}
+.ads-link-icon{width:44px;height:44px;border-radius:12px;background:rgba(245,166,35,.11);display:flex;align-items:center;justify-content:center;font-size:22px}
+.ads-link-card h3{font-size:19px;color:#fff;margin:0}
+.ads-link-card p{font-size:14px;color:var(--mu);line-height:1.55;flex:1}
+.ads-card-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ads-call,.ads-wa{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border-radius:12px;padding:10px 13px;font-size:13px;font-weight:900}
+.ads-call{background:var(--gold);color:var(--nv)}
+.ads-wa{background:#25D366;color:#07101e}
+@media(max-width:680px){
+  .ads-links-sec{padding:38px var(--page-pad)}
+  .ads-link-grid{grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .ads-link-card{min-height:auto;border-radius:16px;padding:18px;scroll-margin-top:72px}
+  .ads-call,.ads-wa{flex:1;min-height:50px;font-size:14px}
+}
+
 /* SERVICES */
 .svc-sec{background:var(--nm)}
 .svcg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:44px}
@@ -439,6 +459,11 @@ footer{background:#060B14;border-top:1px solid var(--bo);padding:38px 5vw}
 
 
 
+
+/* Google Ads site bağlantısı anchor noktaları — görünmez */
+.sitelink-targets{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.sitelink-targets span{display:block;position:relative;top:-90px}
+
 /* FINAL MOBILE-FIRST RESPONSIVE POLISH — no content changes */
 :root{--safe-bottom:env(safe-area-inset-bottom,0px);--page-pad:clamp(14px,4vw,22px)}
 *{-webkit-tap-highlight-color:rgba(245,166,35,.22)}
@@ -609,16 +634,24 @@ img,svg,canvas,iframe{max-width:100%}
   </div>
 </section>
 
+
+<!-- GOOGLE ADS SITELINK TARGETS — kullanıcıya görünmez, reklam bağlantıları için temiz anchor noktaları -->
+<div class="sitelink-targets" aria-hidden="true">
+  <span id="hemen-ara"></span>
+  <span id="whatsapp-konum"></span>
+  <span id="acil-cilingir"></span>
+</div>
+
 <!-- SERVICES -->
 <section class="svc-sec rv" id="hizmetler">
   <div class="slabel">EFOR Çilingir Hizmetleri</div>
   <h2 class="stitle">Her Kilit Sorununa Anında Çözüm</h2>
   <p class="sdesc">Ev, işyeri ve araç kapıları için sertifikalı çilingir desteği. Kapıda kaldığınızda tek telefonla ulaşın.</p>
   <div class="svcg">
-    <div class="sc rv" onclick="location.href='tel:+905378319110'" itemscope itemtype="https://schema.org/Service"><div class="si">🚪</div><h3 itemprop="name">Acil Kapı Açma</h3><p itemprop="description">Kapıda kaldınız mı? EFOR Çilingir kapıya zarar vermeden en kısa sürede açar. Başakşehir, Küçükçekmece, Bahçelievler, Bağcılar, Esenler ve çevre ilçeler.</p><div class="sf"><span class="stag">⚡ Acil destek</span><span class="sca">Ara <span>→</span></span></div></div>
-    <div class="sc rv" onclick="location.href='tel:+905378319110'" itemscope itemtype="https://schema.org/Service"><div class="si">🔒</div><h3 itemprop="name">Kilit Değişimi</h3><p itemprop="description">Kale, Yale ve Mul-T-Lock markalı yüksek güvenlikli çelik kapı kilitleri. İşçilik dahil işlem öncesi fiyat bilgisi, ürün ve işlem bilgisi.</p><div class="sf"><span class="stag">Markalı ürün</span><span class="sca">Fiyat Al <span>→</span></span></div></div>
-    <div class="sc rv" onclick="location.href='tel:+905378319110'" itemscope itemtype="https://schema.org/Service"><div class="si">🔑</div><h3 itemprop="name">Anahtar Kopyası</h3><p itemprop="description">Çelik kapı, bina giriş, oda ve kasa anahtarı kopyası. EFOR Çilingir aynı gün teslim eder.</p><div class="sf"><span class="stag">Aynı gün</span><span class="sca">Ara <span>→</span></span></div></div>
-    <div class="sc rv" onclick="location.href='tel:+905378319110'" itemscope itemtype="https://schema.org/Service"><div class="si">🚗</div><h3 itemprop="name">Oto Çilingir</h3><p itemprop="description">Araç içinde kalan anahtar veya araç kapısı açma. Araca zarar vermeden profesyonel ekipmanlarla çözüm.</p><div class="sf"><span class="stag">⚡ Acil</span><span class="sca">Ara <span>→</span></span></div></div>
+    <div class="sc rv" onclick="location.href='tel:+905378319110'" id="kapi-acma" itemscope itemtype="https://schema.org/Service"><div class="si">🚪</div><h3 itemprop="name">Acil Kapı Açma</h3><p itemprop="description">Kapıda kaldınız mı? EFOR Çilingir kapıya zarar vermeden en kısa sürede açar. Başakşehir, Küçükçekmece, Bahçelievler, Bağcılar, Esenler ve çevre ilçeler.</p><div class="sf"><span class="stag">⚡ Acil destek</span><span class="sca">Ara <span>→</span></span></div></div>
+    <div class="sc rv" onclick="location.href='tel:+905378319110'" id="kilit-degisimi" itemscope itemtype="https://schema.org/Service"><div class="si">🔒</div><h3 itemprop="name">Kilit Değişimi</h3><p itemprop="description">Kale, Yale ve Mul-T-Lock markalı yüksek güvenlikli çelik kapı kilitleri. İşçilik dahil işlem öncesi fiyat bilgisi, ürün ve işlem bilgisi.</p><div class="sf"><span class="stag">Markalı ürün</span><span class="sca">Fiyat Al <span>→</span></span></div></div>
+    <div class="sc rv" onclick="location.href='tel:+905378319110'" id="anahtar-hizmeti" itemscope itemtype="https://schema.org/Service"><div class="si">🔑</div><h3 itemprop="name">Anahtar Kopyası</h3><p itemprop="description">Çelik kapı, bina giriş, oda ve kasa anahtarı kopyası. EFOR Çilingir aynı gün teslim eder.</p><div class="sf"><span class="stag">Aynı gün</span><span class="sca">Ara <span>→</span></span></div></div>
+    <div class="sc rv" onclick="location.href='tel:+905378319110'" id="oto-cilingir" itemscope itemtype="https://schema.org/Service"><div class="si">🚗</div><h3 itemprop="name">Oto Çilingir</h3><p itemprop="description">Araç içinde kalan anahtar veya araç kapısı açma. Araca zarar vermeden profesyonel ekipmanlarla çözüm.</p><div class="sf"><span class="stag">⚡ Acil</span><span class="sca">Ara <span>→</span></span></div></div>
     <div class="sc rv" onclick="location.href='tel:+905378319110'" itemscope itemtype="https://schema.org/Service"><div class="si">🏢</div><h3 itemprop="name">İşyeri Güvenliği</h3><p itemprop="description">Ofis, dükkan ve depo için dijital kilit ve güvenlik sistemi kurulumu. EFOR Çilingir ücretsiz keşif sunar.</p><div class="sf"><span class="stag">Bilgi Al</span><span class="sca">Bilgi Al <span>→</span></span></div></div>
     <div class="sc rv" onclick="location.href='tel:+905378319110'" itemscope itemtype="https://schema.org/Service"><div class="si">🛡️</div><h3 itemprop="name">Kasa & Kofre</h3><p itemprop="description">Ev ve işyeri kasaları için kilit değişimi, açma ve dijital şifre sıfırlama. Uzman EFOR ekibi.</p><div class="sf"><span class="stag">Uzman ekip</span><span class="sca">Ara <span>→</span></span></div></div>
   </div>
@@ -626,6 +659,7 @@ img,svg,canvas,iframe{max-width:100%}
 
 <!-- DISTRICTS -->
 <section class="dist-sec" id="bolgeler">
+  <span id="bolgesel-servis" class="sr-only">Bölgesel servis</span>
   <div class="slabel">Hizmet Bölgeleri</div>
   <h2 class="stitle">İstanbul Avrupa Yakası'nda Hızlı Servis Ağı</h2>
   <p class="sdesc">EFOR Çilingir 5 bölgede aktif hizmet vermektedir. Varış süresi bölge ve trafik durumuna göre değişebilir.</p>
@@ -811,6 +845,17 @@ function doTransition(){initReveal();}
 
 document.addEventListener('DOMContentLoaded',()=>{
   initReveal();
+
+  const targetId = window.location.hash ? window.location.hash.substring(1) : '';
+  if(targetId){
+    const targetEl = document.getElementById(targetId);
+    if(targetEl){
+      targetEl.style.outline='2px solid rgba(245,166,35,.75)';
+      targetEl.style.boxShadow='0 0 0 6px rgba(245,166,35,.10)';
+      setTimeout(()=>{targetEl.style.outline='';targetEl.style.boxShadow='';},3500);
+    }
+  }
+
   document.querySelectorAll('a[href^="#"]').forEach(a=>{
     a.addEventListener('click',()=>{
       const m=document.getElementById('mobm');
