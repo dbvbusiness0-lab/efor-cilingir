@@ -876,6 +876,38 @@ document.addEventListener('click',e=>{
   const m=document.getElementById('mobm'),h=document.getElementById('ham');
   if(m&&h&&m.classList.contains('open')&&!m.contains(e.target)&&!h.contains(e.target))toggleMenu();
 });
+
+// Google Ads — sitedeki tüm telefon bağlantılarını tek noktadan ölçer.
+function reportPhoneConversion(url) {
+  let navigationStarted = false;
+
+  const continueToPhone = () => {
+    if (navigationStarted) return;
+    navigationStarted = true;
+    window.location.href = url;
+  };
+
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'conversion', {
+      'send_to': 'AW-17870935501/xkn4CTbpg8McEM2rw8IC',
+      'event_callback': continueToPhone
+    });
+
+    // Etiket yanıt vermezse kullanıcıyı bekletmemek için güvenlik süresi.
+    window.setTimeout(continueToPhone, 1200);
+  } else {
+    continueToPhone();
+  }
+}
+
+document.addEventListener('click', function(event) {
+  const phoneLink = event.target.closest('a[href^="tel:"]');
+  if (!phoneLink) return;
+
+  event.preventDefault();
+  reportPhoneConversion(phoneLink.href);
+});
+
 </script>
 </body>
 </html>
