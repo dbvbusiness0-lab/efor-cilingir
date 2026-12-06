@@ -1,16 +1,57 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17870935501"></script>
+<meta charset="UTF-8">
+<!-- Google Consent Mode: default consent before loading Google tags -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied'
+  });
+  gtag('set', 'ads_data_redaction', true);
+  (function(){
+    const key = 'efor_measurement_consent_v1';
+    let choice = null;
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      if(saved && typeof saved.analytics === 'boolean' && typeof saved.ads === 'boolean') choice = saved;
+    } catch (_) {}
+    function apply(value){
+      choice = value;
+      gtag('consent', 'update', {
+        analytics_storage: value.analytics ? 'granted' : 'denied',
+        ad_storage: value.ads ? 'granted' : 'denied',
+        ad_user_data: value.ads ? 'granted' : 'denied',
+        ad_personalization: 'denied'
+      });
+    }
+    window.eforMeasurement = {
+      getChoice: () => choice,
+      has: kind => !!(choice && choice[kind]),
+      ready: () => window.eforGoogleTagLoaded === true,
+      save: value => {
+        try {localStorage.setItem(key, JSON.stringify(value));} catch (_) {}
+        apply(value);
+      }
+    };
+    if(choice) apply(choice);
+  })();
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P69LC9QVB0" onload="window.eforGoogleTagLoaded=true"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
+  gtag('set', 'allow_google_signals', false);
+  gtag('set', 'allow_ad_personalization_signals', false);
+  gtag('config', 'G-P69LC9QVB0');
   gtag('config', 'AW-17870935501');
 </script>
-<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="EFOR Çilingir: İstanbul Avrupa Yakası 7/24 acil çilingir, kapı açma, anahtar, kilit değişimi ve oto çilingir desteği. Bölgeye göre hızlı yönlendirme, işlem öncesi fiyat bilgisi. 0537 831 91 10.">
 <meta name="keywords" content="çilingir, acil çilingir, 7/24 çilingir, en yakın çilingir, kapıda kaldım, anahtar, anahtarcı, kapı açma, kilit değişimi, oto çilingir, çelik kapı açma, İstanbul çilingir, Avrupa Yakası çilingir, Başakşehir çilingir, Küçükçekmece çilingir, Bahçelievler çilingir, Bağcılar çilingir, Esenler çilingir, EFOR Çilingir">
@@ -528,6 +569,27 @@ img,svg,canvas,iframe{max-width:100%}
   nav{padding-inline:32px}.hero{padding-inline:32px}.hero-aside{right:32px}.hero h1{font-size:58px}.hcont{max-width:540px}section{padding-inline:32px}.ctg{grid-template-columns:1fr}.fwrap{right:18px;bottom:18px}
 }
 
+
+/* Optional measurement preferences — never blocks emergency contact buttons. */
+#efor-consent[hidden]{display:none!important}
+#efor-consent{position:fixed;left:16px;bottom:16px;z-index:1500;width:min(420px,calc(100% - 32px));max-height:70vh;overflow:auto;background:#141E33;color:#F0EDE8;border:1px solid rgba(245,166,35,.45);border-radius:14px;padding:15px;box-shadow:0 8px 32px #0008;font-size:13px;line-height:1.5}
+#efor-consent h2{font-size:18px;color:#fff;margin-bottom:5px}
+#efor-consent p{color:#C8D5E8;margin-bottom:8px}
+#efor-consent a{color:#FFD07A;text-decoration:underline}
+#efor-consent label{display:flex;gap:8px;align-items:center;margin:6px 0;cursor:pointer}
+#efor-consent input{accent-color:#F5A623;width:17px;height:17px}
+.efor-consent-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.efor-consent-actions button{flex:1 1 auto;min-height:40px;border:1px solid #9AAFCA;background:#0B1120;color:#fff;border-radius:8px;padding:7px 9px;font:700 12px 'Nunito',system-ui,sans-serif;cursor:pointer}
+.efor-consent-settings{background:none;border:0;color:var(--mu);font:inherit;font-size:14px;text-align:left;cursor:pointer;padding:0;text-decoration:underline}
+@media(max-width:680px){#efor-consent{left:12px;bottom:calc(83px + var(--safe-bottom));width:calc(100% - 24px);max-height:48vh;padding:12px}}
+
+
+/* Map: keep the contact section available for embedded content. */
+.ct-sec{content-visibility:visible!important;contain-intrinsic-size:none!important}
+.ct-sec .cmap{display:block;width:100%;height:260px}
+.efor-map-link{display:flex;align-items:center;justify-content:center;text-align:center;gap:8px;min-height:46px;margin-top:10px;padding:10px 14px;border:1px solid var(--b2);border-radius:12px;background:var(--nc);color:var(--gold);font-size:14px;font-weight:800}
+.efor-map-link:hover{border-color:var(--gold);background:rgba(245,166,35,.1)}
+@media(max-width:680px){.ct-sec .cmap{height:220px}}
 </style>
 </head>
 <body>
@@ -746,8 +808,8 @@ img,svg,canvas,iframe{max-width:100%}
   <div class="ctg">
     <div>
       <div class="citems">
-        <a href="tel:+905378319110" class="ci"><div class="cic">📞</div><div><div class="cil">Telefon — 7/24 Acil Hat</div><div class="civ"><a href="tel:+905378319110">0537 831 91 10</a></div></div></a>
-        <a href="https://wa.me/905378319110" target="_blank" rel="noopener noreferrer" class="ci"><div class="cic">💬</div><div><div class="cil">WhatsApp</div><div class="civ"><a href="https://wa.me/905378319110" target="_blank" rel="noopener noreferrer">Mesaj veya Sesli Arama</a></div></div></a>
+        <a href="tel:+905378319110" class="ci"><div class="cic">📞</div><div><div class="cil">Telefon — 7/24 Acil Hat</div><div class="civ" style="color:var(--gold)">0537 831 91 10</div></div></a>
+        <a href="https://wa.me/905378319110" target="_blank" rel="noopener noreferrer" class="ci"><div class="cic">💬</div><div><div class="cil">WhatsApp</div><div class="civ" style="color:var(--gold)">Mesaj veya Sesli Arama</div></div></a>
         <div class="ci"><div class="cic">📍</div><div><div class="cil">Hizmet Bölgeleri</div><div class="civ" style="font-size:13px;line-height:1.6">Başakşehir • Küçükçekmece • Bahçelievler<br>Bağcılar • Esenler</div></div></div>
         <div class="ci"><div class="cic">🕐</div><div><div class="cil">Çalışma Saatleri</div><div class="civ" style="color:var(--gold)">Telefonla 7/24 Ulaşım</div></div></div>
         <div class="ci legal-mini"><div class="cic">ℹ️</div><div><div class="cil">Bilgilendirme</div><div class="civ">Bu web sitesi EFOR Çilingir’in tanıtım ve iletişim sayfasıdır. Hizmet, fiyat ve yönlendirme süreçleri EFOR Çilingir tarafından yürütülür.</div></div></div>
@@ -756,11 +818,12 @@ img,svg,canvas,iframe{max-width:100%}
         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3009.1271810385556!2d28.81641237668543!3d41.04434777134545!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4a8a4194de29b019%3A0xbdeb81af1834440!2sEfor%20%C3%87ilingir!5e0!3m2!1str!2str!4v1779668443010!5m2!1str!2str"
         width="100%"
         height="260"
-        style="border:0;"
+        style="border:0;display:block;"
         allowfullscreen=""
-        loading="lazy"
+        loading="eager"
         referrerpolicy="no-referrer-when-downgrade"
         title="EFOR Çilingir Google Harita Konumu"></iframe>
+      <a class="efor-map-link" href="https://www.google.com/maps?cid=855323405107545152" target="_blank" rel="noopener noreferrer">📍 Google Haritalar’da Aç / Yol Tarifi Al ↗</a>
     </div>
     <div>
       <p class="ftit">Hızlı İletişim</p>
@@ -789,7 +852,7 @@ img,svg,canvas,iframe{max-width:100%}
     <div class="fc2"><h4>Hizmetler</h4><ul><li><a href="#hizmetler">Kapı Açma</a></li><li><a href="#hizmetler">Kilit Değişimi</a></li><li><a href="#hizmetler">Anahtar Kopyası</a></li><li><a href="#hizmetler">Oto Çilingir</a></li><li><a href="#hizmetler">İşyeri Güvenliği</a></li></ul></div>
     <div class="fc2"><h4>Bölgeler</h4><ul><li><a href="tel:+905378319110">Başakşehir Çilingir</a></li><li><a href="tel:+905378319110">Küçükçekmece Çilingir</a></li><li><a href="tel:+905378319110">Bahçelievler Çilingir</a></li><li><a href="tel:+905378319110">Bağcılar Çilingir</a></li><li><a href="tel:+905378319110">Esenler Çilingir</a></li></ul></div>
     <div class="fc2"><h4>İletişim</h4><ul><li><a href="tel:+905378319110">📞 0537 831 91 10</a></li><li><a href="https://wa.me/905378319110" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a></li><li><a href="#iletisim">📍 Hizmet Bölgesi</a></li></ul></div>
-    <div class="fc2"><h4>Yasal</h4><ul><li><a href="gizlilik-politikasi.html">Gizlilik Politikası</a></li><li><a href="kvkk.html">KVKK Aydınlatma Metni</a></li><li><a href="#iletisim">İletişim</a></li></ul></div>
+    <div class="fc2"><h4>Yasal</h4><ul><li><a href="gizlilik-politikasi.html">Gizlilik Politikası</a></li><li><a href="kvkk.html">KVKK Aydınlatma Metni</a></li><li><button type="button" class="efor-consent-settings" id="efor-consent-settings">Çerez tercihleri</button></li><li><a href="#iletisim">İletişim</a></li></ul></div>
   </div>
   <div class="fbot">
     <p>© 2026 EFOR Çilingir. Tüm hakları saklıdır.</p>
@@ -808,6 +871,19 @@ img,svg,canvas,iframe{max-width:100%}
 </div>
 
 </div><!-- /mainSite -->
+
+<aside id="efor-consent" hidden aria-labelledby="efor-consent-title">
+  <h2 id="efor-consent-title">Çerez ve ölçüm tercihleri</h2>
+  <p>Google Analytics ve Google Ads ölçüm etiketleri kullanılır. İzin vermezseniz analitik ve reklam çerezleri kullanılmaz; Google’a çerezsiz sınırlı ölçüm ve izin durumu sinyalleri iletilebilir. Tercihlerinizi istediğiniz zaman değiştirebilirsiniz. Telefon ve WhatsApp hizmetleri seçimden bağımsız çalışır. <a href="gizlilik-politikasi.html">Gizlilik politikası</a></p>
+  <label><input type="checkbox" id="efor-analytics-choice"> Analitik ölçüm (Google Analytics)</label>
+  <label><input type="checkbox" id="efor-ads-choice"> Reklam ölçümü (Google Ads)</label>
+  <div class="efor-consent-actions">
+    <button type="button" id="efor-consent-reject">Reddet</button>
+    <button type="button" id="efor-consent-accept">Tümünü kabul et</button>
+    <button type="button" id="efor-consent-save">Seçimi kaydet</button>
+  </div>
+</aside>
+
 
 <script>
 // Lightweight production script: mobile-first, no decorative intro animation running in the background.
@@ -877,36 +953,87 @@ document.addEventListener('click',e=>{
   if(m&&h&&m.classList.contains('open')&&!m.contains(e.target)&&!h.contains(e.target))toggleMenu();
 });
 
-// Google Ads — sitedeki tüm telefon bağlantılarını tek noktadan ölçer.
-function reportPhoneConversion(url) {
-  let navigationStarted = false;
+// GA4 contact events and existing Google Ads phone conversion.
+(function(){
+  const measurement = window.eforMeasurement;
+  const gaId = 'G-P69LC9QVB0';
+  const phoneConversion = 'AW-17870935501/taPTCLm0_8IcEM2rw8IC';
+  const tel = 'tel:+905378319110';
 
-  const continueToPhone = () => {
-    if (navigationStarted) return;
-    navigationStarted = true;
-    window.location.href = url;
-  };
-
-  if (typeof window.gtag === 'function') {
-    window.gtag('event', 'conversion', {
-      'send_to': 'AW-17870935501/taPTCLm0_8IcEM2rw8IC',
-      'event_callback': continueToPhone
-    });
-
-    // Etiket yanıt vermezse kullanıcıyı bekletmemek için güvenlik süresi.
-    window.setTimeout(continueToPhone, 1200);
-  } else {
-    continueToPhone();
+  function placement(el){
+    if(el.closest('.mobile-sticky-cta')) return 'mobile_sticky';
+    if(el.closest('.fwrap')) return 'floating';
+    if(el.closest('#intro')) return 'intro';
+    if(el.closest('.topbar')) return 'topbar';
+    if(el.closest('nav')) return 'navigation';
+    if(el.closest('#mobm')) return 'mobile_menu';
+    if(el.closest('#hero')) return 'hero';
+    if(el.closest('#hizmetler')) return 'services';
+    if(el.closest('#bolgeler')) return 'districts';
+    if(el.closest('.cstrip')) return 'emergency_cta';
+    if(el.closest('#iletisim')) return 'contact';
+    if(el.closest('footer')) return 'footer';
+    return 'other';
   }
-}
+  function trackAnalytics(name, el){
+    if(measurement.has('analytics')){
+      gtag('event', name, {send_to:gaId, contact_placement:placement(el)});
+    }
+  }
+  function trackPhone(el, url, navigate){
+    trackAnalytics('phone_click', el);
+    if(!measurement.has('ads')) { if(navigate) navigate(); return; }
+    if(!navigate || !measurement.ready()){
+      gtag('event','conversion',{send_to:phoneConversion});
+      if(navigate) navigate();
+      return;
+    }
+    let done = false;
+    function finish(){ if(done) return; done = true; navigate(); }
+    window.setTimeout(finish, 450);
+    gtag('event','conversion',{send_to:phoneConversion,event_callback:finish,event_timeout:450});
+  }
+  document.addEventListener('click', function(event){
+    if(!(event.target instanceof Element)) return;
+    const link = event.target.closest('a[href]');
+    if(link && /^tel:/i.test(link.getAttribute('href'))){
+      if(event.defaultPrevented) return;
+      if(measurement.has('ads') && measurement.ready() && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey){
+        event.preventDefault();
+        trackPhone(link,link.href,()=>{window.location.href=link.href;});
+      } else { trackPhone(link,link.href,null); }
+      return;
+    }
+    if(link && /^https:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//i.test(link.href)){
+      trackAnalytics('whatsapp_click',link);
+      return; // Never interfere with WhatsApp navigation.
+    }
+    // Six service cards use inline tel: navigation, not anchor tags.
+    const card = event.target.closest('.sc[onclick]');
+    if(card && card.getAttribute('onclick').includes(tel)){
+      if(measurement.has('ads') && measurement.ready()){
+        event.preventDefault(); event.stopPropagation();
+        trackPhone(card,tel,()=>{window.location.href=tel;});
+      } else { trackPhone(card,tel,null); }
+    }
+  }, true);
 
-document.addEventListener('click', function(event) {
-  const phoneLink = event.target.closest('a[href^="tel:"]');
-  if (!phoneLink) return;
-
-  event.preventDefault();
-  reportPhoneConversion(phoneLink.href);
-});
+  const panel = document.getElementById('efor-consent');
+  const analytics = document.getElementById('efor-analytics-choice');
+  const ads = document.getElementById('efor-ads-choice');
+  function open(){
+    const current = measurement.getChoice();
+    analytics.checked = !!(current && current.analytics);
+    ads.checked = !!(current && current.ads);
+    panel.hidden = false;
+  }
+  function save(a,b){ panel.hidden = true; measurement.save({analytics:a,ads:b}); }
+  document.getElementById('efor-consent-reject').addEventListener('click',()=>save(false,false));
+  document.getElementById('efor-consent-accept').addEventListener('click',()=>save(true,true));
+  document.getElementById('efor-consent-save').addEventListener('click',()=>save(analytics.checked,ads.checked));
+  document.getElementById('efor-consent-settings').addEventListener('click',open);
+  if(!measurement.getChoice()) open();
+})();
 
 </script>
 </body>
